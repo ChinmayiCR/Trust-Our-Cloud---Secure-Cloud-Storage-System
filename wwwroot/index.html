@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Secure Cloud Storage Demo</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <main class="app-shell">
+        <section class="hero">
+            <p class="eyebrow">Secure Cloud Storage</p>
+            <h1>Upload encrypted files with a lightweight C# demo.</h1>
+            <p class="subtle">
+                Files are encrypted with AES-256-GCM before being written to simulated cloud storage.
+                User accounts and metadata stay in memory for a simple classroom-friendly prototype.
+            </p>
+        </section>
+
+        <section class="panel auth-panel">
+            <div>
+                <h2>Create account</h2>
+                <form id="register-form">
+                    <label>
+                        Username
+                        <input name="username" autocomplete="username" required>
+                    </label>
+                    <label>
+                        Password
+                        <input name="password" type="password" autocomplete="new-password" required>
+                    </label>
+                    <button type="submit">Register</button>
+                </form>
+            </div>
+
+            <div>
+                <h2>Login</h2>
+                <form id="login-form">
+                    <label>
+                        Username
+                        <input name="username" autocomplete="username" required>
+                    </label>
+                    <label>
+                        Password
+                        <input name="password" type="password" autocomplete="current-password" required>
+                    </label>
+                    <button type="submit">Login</button>
+                </form>
+            </div>
+        </section>
+
+        <section class="panel dashboard-panel">
+            <div class="panel-header">
+                <div>
+                    <h2>Dashboard</h2>
+                    <p id="session-label">Not logged in</p>
+                </div>
+                <button id="logout-button" class="secondary">Logout</button>
+            </div>
+
+            <div class="dashboard-grid">
+                <form id="upload-form" class="card">
+                    <h3>Upload file</h3>
+                    <p>Files are encrypted before the ciphertext is stored on disk.</p>
+                    <input name="file" type="file" required>
+                    <button type="submit">Upload Securely</button>
+                </form>
+
+                <form id="share-form" class="card">
+                    <h3>Share file</h3>
+                    <label>
+                        File ID
+                        <input name="fileId" placeholder="Paste file GUID" required>
+                    </label>
+                    <label>
+                        Share with username
+                        <input name="username" required>
+                    </label>
+                    <label class="checkbox">
+                        <input name="canEdit" type="checkbox">
+                        Allow edit permission
+                    </label>
+                    <button type="submit">Share</button>
+                </form>
+
+                <form id="replace-form" class="card">
+                    <h3>Replace file content</h3>
+                    <label>
+                        File ID
+                        <input name="fileId" placeholder="Paste file GUID" required>
+                    </label>
+                    <input name="file" type="file" required>
+                    <button type="submit">Replace Securely</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <div class="panel-header">
+                    <h3>Your accessible files</h3>
+                    <button id="refresh-button" class="secondary" type="button">Refresh</button>
+                </div>
+                <div id="files-list" class="files-list empty-state">
+                    Log in to view your files.
+                </div>
+            </div>
+        </section>
+
+        <section class="panel info-panel">
+            <h2>What this demo includes</h2>
+            <ul>
+                <li>PBKDF2 password hashing for user credentials</li>
+                <li>AES-256-GCM file encryption with per-file keys</li>
+                <li>Wrapped file keys protected by a server master key</li>
+                <li>In-memory user, session, and file metadata storage</li>
+                <li>Simple sharing and download flow through a single-page UI</li>
+            </ul>
+        </section>
+
+        <div id="status-banner" class="status-banner" hidden></div>
+    </main>
+
+    <script src="/app.js"></script>
+</body>
+</html>
